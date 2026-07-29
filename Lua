@@ -1,0 +1,33 @@
+local button = script.Parent
+local spinning = false
+
+button.MouseButton1Click:Connect(function()
+	spinning = not spinning
+
+	if spinning then
+		button.Text = "Tornado : ON"
+	else
+		button.Text = "Tornado : OFF"
+	end
+end)
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local root = character:WaitForChild("HumanoidRootPart")
+
+local spinning = false
+local speed = 720 -- องศาต่อวินาที
+
+RunService.RenderStepped:Connect(function(dt)
+	if spinning and root then
+		root.CFrame = root.CFrame * CFrame.Angles(0, math.rad(speed * dt), 0)
+	end
+end)
+
+-- เรียกใช้เมื่อเปิด UI
+spinning = true
+
+-- เรียกใช้เมื่อปิด UI
+-- spinning = false
